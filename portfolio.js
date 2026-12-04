@@ -113,13 +113,13 @@ form.addEventListener("submit", async (event) => {
   const controls = Array.from(form.querySelectorAll("input:not([type=hidden]), select, textarea"));
   controls.forEach(control => { control.disabled = true; });
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 15000);
+  const timer = window.setTimeout(() => controller.abort(), 30000);
 
   try {
     const response = await fetch("https://formsubmit.co/ajax/" + target, {
       method: "POST",
-      headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify(fields),
+      headers: {"Accept": "application/json"},
+      body: new URLSearchParams(fields),
       signal: controller.signal
     });
     const result = await response.json();
